@@ -1,13 +1,18 @@
 const express = require("express");
 const app = express();
 const connectDb = require('./db/connect');
-const tasks = require('./routes/tasks');
+const tasks = require('./routes/task');
+const notFound = require("./middlewares/not-found");
 require("dotenv").config();
 
 app.use(express.json());
+app.use(express.static('./public'));
 
 // routes
 app.use('/api/v1/tasks',tasks);
+
+// handle not found page
+app.use(notFound);
 
 const PORT = 3000;
 
