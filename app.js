@@ -14,7 +14,7 @@ app.use('/api/v1/tasks',tasks);
 // handle not found page
 app.use(notFound);
 
-const PORT = 3000;
+const PORT = 5000;
 
 const start = async ()=>{
  try {
